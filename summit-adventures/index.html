@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Summit Adventures – Premium mountain treks, wilderness expeditions, and adventure holidays across 15 countries. Expert local guides, small groups, safety first."
+    />
+    <title>Summit Adventures – Expert-Guided Mountain Treks &amp; Expeditions</title>
+
+    <!-- Favicon (inline SVG as data URI – no extra file needed) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>" />
+
+    <!-- Canonical URL (update to your real domain when live) -->
+    <link rel="canonical" href="https://www.summitadventures.com/" />
+
+    <!-- Open Graph / Social media preview -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="Summit Adventures – Expert-Guided Mountain Treks" />
+    <meta property="og:description" content="Premium wilderness expeditions across 15 countries. Small groups, certified local guides, safety-first ethos." />
+    <meta property="og:url"         content="https://www.summitadventures.com/" />
+    <meta property="og:image"       content="https://picsum.photos/seed/mountains/1200/630" />
+    <!-- ↑ Update this to your live domain URL once deployed, e.g: https://www.summitadventures.com/images/hero-bg.jpg -->
+    <meta name="twitter:card"       content="summary_large_image" />
+
+    <!-- Preload the hero background so it loads before CSS requests it -->
+    <link rel="preload" as="image" href="images/hero-bg.jpg" />
+
+    <!-- Google Fonts: Playfair Display (headings) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Our stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <!-- =====================================================================
+         NAVBAR
+         Role: Site-wide navigation. Starts transparent over the hero,
+         becomes solid navy when the user scrolls down.
+         ===================================================================== -->
+    <header id="navbar" class="navbar">
+      <div class="container navbar__inner">
+
+        <!-- Logo: clicking it scrolls back to the top -->
+        <a href="#hero" class="navbar__logo">
+          Summit <span>Adventures</span>
+        </a>
+
+        <!-- Desktop navigation links -->
+        <nav aria-label="Main navigation">
+          <ul class="navbar__links" id="main-nav-links">
+            <li><a href="#about"        class="navbar__link">About</a></li>
+            <li><a href="#packages"     class="navbar__link">Packages</a></li>
+            <li><a href="#booking"      class="navbar__link">Book Now</a></li>
+            <li><a href="#why-us"       class="navbar__link">Why Us</a></li>
+            <li><a href="#testimonials" class="navbar__link">Testimonials</a></li>
+            <li><a href="#contact"      class="navbar__link btn btn--primary">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <!-- Hamburger button – visible on mobile only -->
+        <button class="navbar__hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav-links">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO
+         Role: First thing the visitor sees. Full-screen background image
+         with a dark overlay, headline, subline, and one CTA button.
+         ===================================================================== -->
+    <section id="hero" class="hero">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="hero__tagline">Discover the World's Greatest Peaks</p>
+        <h1 class="hero__title">Adventure Awaits<br />Beyond the Summit</h1>
+        <p class="hero__subtitle">
+          Expert-guided treks, wilderness expeditions, and unforgettable journeys
+          across 15 countries and counting.
+        </p>
+        <div class="hero__actions">
+          <a href="#packages" class="btn btn--primary">Explore Our Adventures</a>
+          <a href="#about"    class="btn btn--outline">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABOUT
+         Role: Short company story. Two columns — image left, text right.
+         Three stat highlights underneath the copy.
+         ===================================================================== -->
+    <section id="about" class="section about">
+      <div class="container about__inner">
+
+        <!-- Left column: image -->
+        <div class="about__image-wrap">
+          <img
+            src="images/about-guide.jpg"
+            alt="Summit Adventures guide leading a group on a mountain trail"
+            class="about__image"
+          />
+        </div>
+
+        <!-- Right column: text + stats -->
+        <div class="about__content">
+          <div class="section__header section__header--left">
+            <h2 class="section__title">We Live for the Mountains</h2>
+            <p class="section__subtitle">Founded by adventurers, run for adventurers</p>
+          </div>
+          <p class="about__body">
+            Summit Adventures was born on a foggy base camp in the Himalayas in 2009.
+            Our founders — two mountain guides with a combined 40 years of experience —
+            believed that transformative travel should be accessible, safe, and deeply
+            authentic. Today we lead expeditions across six continents, always with the
+            same small-group ethos and obsessive attention to safety.
+          </p>
+          <p class="about__body">
+            Every itinerary is crafted in-house. Every guide is certified and local.
+            Every adventure is one you'll be telling stories about for the rest of your life.
+          </p>
+
+          <!-- Stats row -->
+          <ul class="about__stats">
+            <li class="about__stat">
+              <span class="about__stat-number">500+</span>
+              <span class="about__stat-label">Expeditions Led</span>
+            </li>
+            <li class="about__stat">
+              <span class="about__stat-number">15</span>
+              <span class="about__stat-label">Countries</span>
+            </li>
+            <li class="about__stat">
+              <span class="about__stat-number">98%</span>
+              <span class="about__stat-label">Return Rate</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PACKAGES
+         Role: Showcase 3 featured travel packages as cards.
+         Each card: image, destination, description, price, CTA button.
+         ===================================================================== -->
+    <section id="packages" class="section section--light packages">
+      <div class="container">
+
+        <div class="section__header">
+          <h2 class="section__title">Featured Expeditions</h2>
+          <p class="section__subtitle">Hand-picked journeys for every level of adventurer</p>
+        </div>
+
+        <div class="packages__grid">
+
+          <!-- Card 1 -->
+          <article class="package-card">
+            <div class="package-card__image-wrap">
+              <img
+                src="images/package-himalaya.jpg"
+                alt="Trekkers on the Annapurna Circuit in Nepal"
+                class="package-card__image"
+              />
+              <span class="package-card__badge">Most Popular</span>
+            </div>
+            <div class="package-card__body">
+              <p class="package-card__location">Nepal</p>
+              <h3 class="package-card__title">Annapurna Circuit</h3>
+              <p class="package-card__description">
+                Sixteen days through the world's most iconic trekking route. Alpine meadows,
+                ancient villages, and a 5,416m pass that will take your breath away — literally.
+              </p>
+              <div class="package-card__footer">
+                <p class="package-card__price">From <strong>$2,850</strong></p>
+                <a href="#booking" class="btn btn--primary">View Trip</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="package-card">
+            <div class="package-card__image-wrap">
+              <img
+                src="images/package-patagonia.jpg"
+                alt="Torres del Paine mountain towers at sunrise in Patagonia"
+                class="package-card__image"
+              />
+            </div>
+            <div class="package-card__body">
+              <p class="package-card__location">Chile &amp; Argentina</p>
+              <h3 class="package-card__title">Patagonia W Trek</h3>
+              <p class="package-card__description">
+                Five days in Torres del Paine National Park. Glaciers, condors, and
+                granite towers that look like they were painted by someone who'd never
+                heard the word "subtle".
+              </p>
+              <div class="package-card__footer">
+                <p class="package-card__price">From <strong>$3,200</strong></p>
+                <a href="#booking" class="btn btn--primary">View Trip</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="package-card">
+            <div class="package-card__image-wrap">
+              <img
+                src="images/package-kilimanjaro.jpg"
+                alt="Climbers approaching the summit of Mount Kilimanjaro at dawn"
+                class="package-card__image"
+              />
+            </div>
+            <div class="package-card__body">
+              <p class="package-card__location">Tanzania</p>
+              <h3 class="package-card__title">Kilimanjaro Summit</h3>
+              <p class="package-card__description">
+                Eight days on the Lemosho Route — the most scenic path to Africa's
+                highest point. No technical climbing required. Just grit, determination,
+                and a very good guide.
+              </p>
+              <div class="package-card__footer">
+                <p class="package-card__price">From <strong>$3,500</strong></p>
+                <a href="#booking" class="btn btn--primary">View Trip</a>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.packages__grid -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BOOKING
+         Role: Two-step booking form. Step 1 = trip details, Step 2 = payment
+         method selection. On submit a confirmation modal appears.
+         ===================================================================== -->
+    <section id="booking" class="section booking">
+      <div class="container">
+
+        <div class="section__header">
+          <h2 class="section__title">Book Your Expedition</h2>
+          <p class="section__subtitle">Reserve your spot in two easy steps</p>
+        </div>
+
+        <!-- Progress indicator -->
+        <div class="booking__progress" aria-label="Booking progress">
+          <div class="booking__step-indicator booking__step-indicator--active" data-step="1" aria-current="step">
+            <span class="step-indicator__number">1</span>
+            <span class="step-indicator__label">Trip Details</span>
+          </div>
+          <div class="booking__progress-line"></div>
+          <div class="booking__step-indicator" data-step="2">
+            <span class="step-indicator__number">2</span>
+            <span class="step-indicator__label">Payment</span>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking__form" novalidate>
+
+          <!-- ── STEP 1: Trip Details ─────────────────────────────────── -->
+          <div class="booking__panel" id="booking-step-1">
+
+            <div class="booking__fields">
+
+              <div class="form__group">
+                <label for="booking-trip" class="form__label">Select Expedition</label>
+                <select id="booking-trip" name="booking-trip" class="form__input form__select" required>
+                  <option value="">— Choose your adventure —</option>
+                  <option value="annapurna">Annapurna Circuit, Nepal — from $2,850</option>
+                  <option value="patagonia">Patagonia W Trek — from $3,200</option>
+                  <option value="kilimanjaro">Kilimanjaro Summit, Tanzania — from $3,500</option>
+                </select>
+                <span class="form__error" id="booking-trip-error" aria-live="polite"></span>
+              </div>
+
+              <div class="booking__fields-row">
+                <div class="form__group">
+                  <label for="booking-date" class="form__label">Preferred Start Date</label>
+                  <input
+                    type="date"
+                    id="booking-date"
+                    name="booking-date"
+                    class="form__input"
+                    required
+                  />
+                  <span class="form__error" id="booking-date-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form__group">
+                  <label for="booking-travellers" class="form__label">Number of Travellers</label>
+                  <select id="booking-travellers" name="booking-travellers" class="form__input form__select" required>
+                    <option value="">— Select —</option>
+                    <option value="1">1 person</option>
+                    <option value="2">2 people</option>
+                    <option value="3">3 people</option>
+                    <option value="4">4 people</option>
+                    <option value="5+">5 or more</option>
+                  </select>
+                  <span class="form__error" id="booking-travellers-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="booking__fields-row">
+                <div class="form__group">
+                  <label for="booking-name" class="form__label">Full Name</label>
+                  <input
+                    type="text"
+                    id="booking-name"
+                    name="booking-name"
+                    class="form__input"
+                    placeholder="e.g. Alex Johnson"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form__error" id="booking-name-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form__group">
+                  <label for="booking-email" class="form__label">Email Address</label>
+                  <input
+                    type="email"
+                    id="booking-email"
+                    name="booking-email"
+                    class="form__input"
+                    placeholder="e.g. alex@email.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form__error" id="booking-email-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+            </div><!-- /.booking__fields -->
+
+            <div class="booking__actions">
+              <button type="button" class="btn btn--primary" id="booking-next">
+                Continue to Payment →
+              </button>
+            </div>
+
+          </div><!-- /#booking-step-1 -->
+
+          <!-- ── STEP 2: Payment Method ───────────────────────────────── -->
+          <div class="booking__panel booking__panel--hidden" id="booking-step-2">
+
+            <!-- Summary of chosen trip -->
+            <div class="booking__summary" id="booking-summary">
+              <p class="booking__summary-label">Booking summary</p>
+              <p class="booking__summary-text" id="booking-summary-text">—</p>
+            </div>
+
+            <p class="booking__payment-heading">Choose your payment method</p>
+
+            <!-- Payment method cards -->
+            <div class="payment__options" role="radiogroup" aria-label="Payment method">
+
+              <!-- Stripe -->
+              <label class="payment__card" for="pay-stripe">
+                <input
+                  type="radio"
+                  id="pay-stripe"
+                  name="payment-method"
+                  value="stripe"
+                  class="payment__radio"
+                />
+                <div class="payment__card-inner">
+                  <div class="payment__logo payment__logo--stripe">
+                    <svg viewBox="0 0 60 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M27.5 7.8c0-1.2 1-1.7 2.6-1.7 2.3 0 5.3.7 7.6 2V2.7C35.3 1.7 33 1 27.5 1 21.3 1 17 4.1 17 10c0 8.9 12.2 7.5 12.2 11.3 0 1.4-1.2 1.9-3 1.9-2.6 0-5.9-.9-8.5-2.4v5.5c2.9 1.2 5.8 1.7 8.5 1.7 6.4 0 10.8-3.2 10.8-9.1C37 9.6 27.5 11.2 27.5 7.8z" fill="#635BFF"/>
+                    </svg>
+                    <span>stripe</span>
+                  </div>
+                  <div class="payment__card-info">
+                    <p class="payment__card-title">Pay with Stripe</p>
+                    <p class="payment__card-desc">Credit or debit card — Visa, Mastercard, Amex</p>
+                  </div>
+                  <div class="payment__card-check" aria-hidden="true">✓</div>
+                </div>
+              </label>
+
+              <!-- PayPal -->
+              <label class="payment__card" for="pay-paypal">
+                <input
+                  type="radio"
+                  id="pay-paypal"
+                  name="payment-method"
+                  value="paypal"
+                  class="payment__radio"
+                />
+                <div class="payment__card-inner">
+                  <div class="payment__logo payment__logo--paypal">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M7.5 21.5l.8-5H6l2.5-14h6.5c2.8 0 4.7 1.5 4.2 4.5-.6 3.5-3 5-6 5H11l-1 6H7.5z" fill="#003087"/>
+                      <path d="M9.5 16.5l.8-5h2.2c2.5 0 4.5-1.2 5-4 .5-2.5-1-3.5-3.5-3.5H8.5L6 18.5h3.5v-2z" fill="#009CDE"/>
+                    </svg>
+                    <span>PayPal</span>
+                  </div>
+                  <div class="payment__card-info">
+                    <p class="payment__card-title">Pay with PayPal</p>
+                    <p class="payment__card-desc">PayPal balance, bank account, or card</p>
+                  </div>
+                  <div class="payment__card-check" aria-hidden="true">✓</div>
+                </div>
+              </label>
+
+              <!-- Google Pay -->
+              <label class="payment__card" for="pay-googlepay">
+                <input
+                  type="radio"
+                  id="pay-googlepay"
+                  name="payment-method"
+                  value="googlepay"
+                  class="payment__radio"
+                />
+                <div class="payment__card-inner">
+                  <div class="payment__logo payment__logo--gpay">
+                    <svg viewBox="0 0 41 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M19.8 8.5v4.9h-1.6V1h4.2a3.8 3.8 0 012.7 1.1 3.6 3.6 0 010 5.3 3.8 3.8 0 01-2.7 1.1h-2.6zm0-6v4.5h2.7a2.1 2.1 0 001.6-.7 2.3 2.3 0 000-3.2 2.1 2.1 0 00-1.6-.6h-2.7z" fill="#4285F4"/>
+                      <path d="M27.8 5.3c1.2 0 2.1.3 2.8 1s1 1.6 1 2.8v5.3h-1.5v-1.2a3 3 0 01-2.7 1.4c-1 0-1.8-.3-2.4-.8a2.6 2.6 0 01-.9-2c0-.9.3-1.6 1-2.1s1.6-.8 2.8-.8h2.1v-.1c0-.7-.2-1.3-.6-1.7a2.1 2.1 0 00-1.6-.6c-1 0-1.7.4-2.3 1.2l-1.1-.9c.8-1.1 2-1.5 3.4-1.5zm-2 7.2c0 .4.2.8.5 1a2 2 0 001.3.4 2.5 2.5 0 001.8-.7 2.3 2.3 0 00.7-1.7v-.6h-2c-1.5 0-2.3.5-2.3 1.6z" fill="#4285F4"/>
+                      <path d="M38.9 5.5L35.6 14c-.6 1.6-1.6 2.4-3 2.4-.5 0-1-.1-1.4-.3l.4-1.3c.3.1.6.2.9.2.7 0 1.2-.4 1.6-1.3l.3-.8-3.1-7.4h1.7l2.2 5.6 2.2-5.6h1.5z" fill="#4285F4"/>
+                      <path d="M9.4 7.4H5V9h4a3.6 3.6 0 01-1 2.4A4 4 0 015 12.6a4.3 4.3 0 01-3.1-1.3A4.4 4.4 0 01.6 8.2a4.4 4.4 0 011.3-3.1A4.3 4.3 0 015 3.8c1.1 0 2 .4 2.7 1l1.1-1.2A5.7 5.7 0 005 2.2a5.9 5.9 0 00-4.2 1.7A5.9 5.9 0 000 8.1a5.9 5.9 0 001.8 4.3A5.9 5.9 0 005 14.1c1.7 0 3-.6 4-1.6s1.5-2.4 1.5-4c0-.4 0-.8-.1-1.1z" fill="#4285F4"/>
+                    </svg>
+                    <span>G Pay</span>
+                  </div>
+                  <div class="payment__card-info">
+                    <p class="payment__card-title">Pay with Google Pay</p>
+                    <p class="payment__card-desc">Saved cards and accounts via Google</p>
+                  </div>
+                  <div class="payment__card-check" aria-hidden="true">✓</div>
+                </div>
+              </label>
+
+            </div><!-- /.payment__options -->
+            <span class="form__error" id="booking-payment-error" aria-live="polite"></span>
+
+            <div class="booking__actions booking__actions--split">
+              <button type="button" class="btn btn--outline-dark" id="booking-back">
+                ← Back
+              </button>
+              <button type="submit" class="btn btn--primary" id="booking-submit">
+                Confirm Booking
+              </button>
+            </div>
+
+          </div><!-- /#booking-step-2 -->
+
+        </form><!-- /#booking-form -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BOOKING CONFIRMATION MODAL
+         Role: Appears after successful booking form submission.
+         Sits outside the section so it overlays the whole page.
+         ===================================================================== -->
+    <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__box">
+        <div class="modal__icon" aria-hidden="true">✅</div>
+        <h2 class="modal__title" id="modal-title">Booking Request Received!</h2>
+        <p class="modal__body" id="modal-body">
+          Thank you! We've received your booking request. A payment link will
+          be sent to your email within 24 hours so you can complete your reservation.
+        </p>
+        <div class="modal__detail" id="modal-detail"></div>
+        <button class="btn btn--primary modal__close" id="modal-close">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         WHY CHOOSE US
+         Role: Four trust-building feature blocks in a row.
+         Icon + heading + short description.
+         ===================================================================== -->
+    <section id="why-us" class="section why-us">
+      <div class="container">
+
+        <div class="section__header">
+          <h2 class="section__title">Why Summit Adventures</h2>
+          <p class="section__subtitle">We sweat the details so you can enjoy the journey</p>
+        </div>
+
+        <div class="why-us__grid">
+
+          <div class="why-us__item">
+            <div class="why-us__icon" aria-hidden="true">🧭</div>
+            <h3 class="why-us__title">Expert Local Guides</h3>
+            <p class="why-us__text">
+              Every guide is a certified local professional with a minimum of five years
+              leading expeditions on their routes.
+            </p>
+          </div>
+
+          <div class="why-us__item">
+            <div class="why-us__icon" aria-hidden="true">🛡️</div>
+            <h3 class="why-us__title">Safety First, Always</h3>
+            <p class="why-us__text">
+              Wilderness first-aid trained staff, satellite communication devices, and
+              thorough risk assessments on every trip.
+            </p>
+          </div>
+
+          <div class="why-us__item">
+            <div class="why-us__icon" aria-hidden="true">👥</div>
+            <h3 class="why-us__title">Small Group Sizes</h3>
+            <p class="why-us__text">
+              Maximum 12 people per expedition. You get a genuine experience, not a
+              conveyor belt of tourists.
+            </p>
+          </div>
+
+          <div class="why-us__item">
+            <div class="why-us__icon" aria-hidden="true">🌍</div>
+            <h3 class="why-us__title">Responsible Travel</h3>
+            <p class="why-us__text">
+              Carbon-offset trips, community partnerships, and a strict leave-no-trace
+              policy on every route we operate.
+            </p>
+          </div>
+
+        </div><!-- /.why-us__grid -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TESTIMONIALS
+         Role: Social proof. Three customer quote cards.
+         Name, location, star rating, quote text.
+         ===================================================================== -->
+    <section id="testimonials" class="section section--light testimonials">
+      <div class="container">
+
+        <div class="section__header">
+          <h2 class="section__title">What Our Adventurers Say</h2>
+          <p class="section__subtitle">Real stories from real expeditions</p>
+        </div>
+
+        <div class="testimonials__grid">
+
+          <blockquote class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <p class="testimonial-card__quote">
+              "Standing on the Thorong La pass at sunrise, I understood why people
+              dedicate their lives to the mountains. Summit Adventures made it possible
+              without ever making it feel easy. That balance is everything."
+            </p>
+            <footer class="testimonial-card__author">
+              <img
+                src="images/testimonial-sarah.jpg"
+                alt="Sarah M."
+                class="testimonial-card__avatar"
+              />
+              <div>
+                <p class="testimonial-card__name">Sarah M.</p>
+                <p class="testimonial-card__location">London, UK — Annapurna Circuit</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <p class="testimonial-card__quote">
+              "The Patagonia trip was flawless. Our guide knew every weather window,
+              every shortcut, every hidden viewpoint. I've done group tours before and
+              they've never felt like this. Completely personal."
+            </p>
+            <footer class="testimonial-card__author">
+              <img
+                src="images/testimonial-james.jpg"
+                alt="James R."
+                class="testimonial-card__avatar"
+              />
+              <div>
+                <p class="testimonial-card__name">James R.</p>
+                <p class="testimonial-card__location">Sydney, Australia — Patagonia W Trek</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <p class="testimonial-card__quote">
+              "I'm not a climber. I'm a 47-year-old accountant who had a bucket list.
+              Summit Adventures got me to the top of Kilimanjaro. I cried at the summit.
+              Worth every single step."
+            </p>
+            <footer class="testimonial-card__author">
+              <img
+                src="images/testimonial-priya.jpg"
+                alt="Priya K."
+                class="testimonial-card__avatar"
+              />
+              <div>
+                <p class="testimonial-card__name">Priya K.</p>
+                <p class="testimonial-card__location">Toronto, Canada — Kilimanjaro Summit</p>
+              </div>
+            </footer>
+          </blockquote>
+
+        </div><!-- /.testimonials__grid -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT
+         Role: Let visitors get in touch.
+         Two columns — contact details left, form right.
+         ===================================================================== -->
+    <section id="contact" class="section contact">
+      <div class="container contact__inner">
+
+        <!-- Left: contact details -->
+        <div class="contact__details">
+          <div class="section__header section__header--left">
+            <h2 class="section__title">Plan Your Expedition</h2>
+            <p class="section__subtitle">We respond to every enquiry within 24 hours</p>
+          </div>
+
+          <ul class="contact__info-list">
+            <li class="contact__info-item">
+              <span class="contact__info-icon" aria-hidden="true">📍</span>
+              <span>14 Basecamp Road, Edinburgh, EH1 2AB, Scotland</span>
+            </li>
+            <li class="contact__info-item">
+              <span class="contact__info-icon" aria-hidden="true">📞</span>
+              <span>+44 (0)131 496 0001</span>
+            </li>
+            <li class="contact__info-item">
+              <span class="contact__info-icon" aria-hidden="true">✉️</span>
+              <span>hello@summitadventures.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: contact form -->
+        <form class="contact__form" id="contact-form" novalidate>
+
+          <div class="form__group">
+            <label for="name" class="form__label">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form__input"
+              placeholder="e.g. Alex Johnson"
+              autocomplete="name"
+              required
+            />
+            <span class="form__error" id="name-error"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="email" class="form__label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form__input"
+              placeholder="e.g. alex@email.com"
+              autocomplete="email"
+              required
+            />
+            <span class="form__error" id="email-error"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="trip" class="form__label">Interested In</label>
+            <select id="trip" name="trip" class="form__input form__select">
+              <option value="">— Select a destination —</option>
+              <option value="annapurna">Annapurna Circuit, Nepal</option>
+              <option value="patagonia">Patagonia W Trek</option>
+              <option value="kilimanjaro">Kilimanjaro Summit, Tanzania</option>
+              <option value="other">Something else / not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form__group">
+            <label for="message" class="form__label">Your Message</label>
+            <textarea
+              id="message"
+              name="message"
+              class="form__input form__textarea"
+              rows="5"
+              placeholder="Tell us about your experience level, travel dates, group size..."
+              required
+            ></textarea>
+            <span class="form__error" id="message-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary form__submit">
+            Send Enquiry
+          </button>
+
+          <!-- Success message – hidden until form submits successfully -->
+          <p class="form__success" id="form-success" aria-live="polite"></p>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         Role: Closing bar. Logo, tagline, quick nav links, copyright.
+         ===================================================================== -->
+    <footer class="footer">
+      <div class="container footer__inner">
+
+        <div class="footer__brand">
+          <a href="#hero" class="footer__logo">Summit <span>Adventures</span></a>
+          <p class="footer__tagline">
+            Guiding adventurers to the world's greatest places since 2009.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <ul class="footer__links">
+            <li><a href="#about"        class="footer__link">About</a></li>
+            <li><a href="#packages"     class="footer__link">Packages</a></li>
+            <li><a href="#booking"      class="footer__link">Book Now</a></li>
+            <li><a href="#why-us"       class="footer__link">Why Us</a></li>
+            <li><a href="#testimonials" class="footer__link">Testimonials</a></li>
+            <li><a href="#contact"      class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Summit Adventures on Instagram">📷</a>
+          <a href="#" class="footer__social-link" aria-label="Summit Adventures on Facebook">📘</a>
+          <a href="#" class="footer__social-link" aria-label="Summit Adventures on YouTube">▶️</a>
+        </div>
+
+      </div>
+
+      <div class="container">
+        <p class="footer__copyright">
+          &copy; 2026 Summit Adventures. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Our script – loaded at the bottom so the HTML exists before JS runs -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

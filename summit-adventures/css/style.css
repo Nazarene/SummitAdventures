@@ -1,0 +1,1398 @@
+/* ==========================================================================
+   Summit Adventures – Main Stylesheet
+   Structure: Variables → Reset → Base → Layout → Components → Sections
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties (Design Tokens)
+   These are our single source of truth for colours, fonts, and spacing.
+   Change a value here and it updates everywhere on the site instantly.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colours */
+  --colour-primary:     #1B2B4B; /* Deep Navy  – header, footer, navbar    */
+  --colour-accent:      #F5A623; /* Summit Amber – buttons, highlights      */
+  --colour-accent-dark: #D4891A; /* Darker Amber – button hover state       */
+  --colour-light:       #F8F9FA; /* Snow White  – section backgrounds       */
+  --colour-dark:        #2D2D2D; /* Charcoal    – headings, body text       */
+  --colour-mid:         #6B7280; /* Slate Grey  – subtext, captions         */
+  --colour-overlay:     rgba(27, 43, 75, 0.6); /* Hero image overlay        */
+  --colour-white:       #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', Arial, sans-serif;
+
+  /* Spacing scale – we'll use these instead of random pixel values */
+  --space-xs:  0.5rem;   /*  8px */
+  --space-sm:  1rem;     /* 16px */
+  --space-md:  2rem;     /* 32px */
+  --space-lg:  4rem;     /* 64px */
+  --space-xl:  6rem;     /* 96px */
+
+  /* Layout */
+  --max-width:    1200px;
+  --border-radius: 8px;
+
+  /* Transitions */
+  --transition-fast:   0.2s ease;
+  --transition-medium: 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. CSS Reset
+   Browsers apply their own default styles. We clear them for consistency.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base Styles
+   Default styles applied to bare HTML elements.
+   -------------------------------------------------------------------------- */
+html {
+  /* Makes rem units predictable: 1rem = 10px instead of 16px */
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.6rem; /* 16px */
+  color: var(--colour-dark);
+  background-color: var(--colour-white);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block; /* Removes the small gap below images */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Reusable Layout Utilities
+   Small helper classes we'll use across multiple sections.
+   -------------------------------------------------------------------------- */
+
+/* Centres content and caps the width at 1200px */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin-inline: auto; /* shorthand for margin-left + margin-right: auto */
+}
+
+/* Section padding – keeps vertical rhythm consistent */
+.section {
+  padding-block: var(--space-xl); /* shorthand for padding-top + padding-bottom */
+}
+
+/* Alternating background for visual rhythm between sections */
+.section--light {
+  background-color: var(--colour-light);
+}
+
+/* Centred section heading block */
+.section__header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-size: 3.8rem;
+  color: var(--colour-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.section__subtitle {
+  font-size: 1.8rem;
+  color: var(--colour-mid);
+}
+
+/* --------------------------------------------------------------------------
+   5. Reusable Button Styles
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 1.2rem 2.8rem;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* subtle lift on hover */
+}
+
+.btn--primary {
+  background-color: var(--colour-accent);
+  color: var(--colour-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--colour-accent-dark);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--colour-white);
+  border: 2px solid var(--colour-white);
+}
+
+.btn--outline:hover {
+  background-color: var(--colour-white);
+  color: var(--colour-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Section styles will be added below as we build each section.
+   -------------------------------------------------------------------------- */
+
+/* ==========================================================================
+   SECTION STYLES
+   Order matches the page from top to bottom.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   6. Navbar
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;        /* Stays at the top while you scroll            */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;          /* Sits above all other content                 */
+  padding: 2rem 0;
+  transition: background-color var(--transition-medium),
+              padding         var(--transition-medium),
+              box-shadow      var(--transition-medium);
+}
+
+/* Transparent by default – sits over the hero image */
+.navbar:not(.navbar--scrolled) {
+  background-color: transparent;
+}
+
+/* JS adds this class when user scrolls past the hero */
+.navbar--scrolled {
+  background-color: var(--colour-primary);
+  padding: 1.2rem 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--colour-white);
+  letter-spacing: 0.5px;
+}
+
+.navbar__logo span {
+  color: var(--colour-accent); /* "Adventures" in amber */
+}
+
+/* Desktop nav links */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.navbar__link {
+  color: var(--colour-white);
+  font-size: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* Underline that grows from left on hover – pure CSS trick */
+.navbar__link:not(.btn)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--colour-accent);
+  transition: width var(--transition-fast);
+}
+
+.navbar__link:not(.btn):hover::after {
+  width: 100%;
+}
+
+/* The "Contact Us" link is also a button – needs tighter padding in the nav */
+.navbar__links .btn--primary {
+  padding: 0.8rem 2rem;
+  font-size: 1.5rem;
+}
+
+/* Hamburger – hidden on desktop */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger__bar {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background-color: var(--colour-white);
+  border-radius: 2px;
+  transition: transform var(--transition-fast),
+              opacity   var(--transition-fast);
+}
+
+/* Hamburger animates into an X when menu is open */
+.navbar__hamburger[aria-expanded="true"] .hamburger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger[aria-expanded="true"] .hamburger__bar:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger[aria-expanded="true"] .hamburger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  height: 100vh;          /* Full viewport height                         */
+  min-height: 600px;      /* Prevents it becoming too small on short screens */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Background image — replace with your own photo when ready */
+  background-image: url('../images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax-style scroll effect            */
+  /* Fallback colour while image loads */
+  background-color: var(--colour-primary);
+}
+
+/* Dark overlay between image and text */
+.hero__overlay {
+  position: absolute;
+  inset: 0;               /* Shorthand for top/right/bottom/left: 0       */
+  background-color: var(--colour-overlay);
+}
+
+/* Content sits above the overlay */
+.hero__content {
+  position: relative;     /* Creates stacking context above .hero__overlay */
+  z-index: 1;
+  text-align: center;
+  color: var(--colour-white);
+  max-width: 800px;
+}
+
+.hero__tagline {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--colour-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: 6.4rem;
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+  color: var(--colour-white);
+}
+
+.hero__subtitle {
+  font-size: 1.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 580px;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;        /* Wraps to two rows on very small screens       */
+}
+
+/* About section needs position:relative so the ::before pseudo-element
+   stacking context works correctly against the section background */
+.about {
+  position: relative;
+}
+
+.about__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* Image column */
+.about__image-wrap {
+  flex: 0 0 42%;          /* Fixed width, doesn't grow or shrink          */
+  position: relative;
+}
+
+/* Amber accent border behind the image */
+.about__image-wrap::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--colour-accent);
+  border-radius: var(--border-radius);
+  z-index: -1;            /* Behind the image                             */
+}
+
+.about__image {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;      /* Crops image to fill the box without distortion */
+  border-radius: var(--border-radius);
+}
+
+/* Text column */
+.about__content {
+  flex: 1;
+}
+
+/* Left-aligned variant of the section header */
+.section__header--left {
+  text-align: left;
+}
+
+.about__body {
+  color: var(--colour-mid);
+  font-size: 1.6rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-sm);
+}
+
+/* Stats row */
+.about__stats {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid #e5e7eb;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__stat-number {
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: var(--colour-accent);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-size: 1.3rem;
+  color: var(--colour-mid);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Packages
+   -------------------------------------------------------------------------- */
+.packages__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Three equal columns            */
+  gap: var(--space-md);
+}
+
+.package-card {
+  background-color: var(--colour-white);
+  border-radius: var(--border-radius);
+  overflow: hidden;       /* Clips the image zoom effect at the card edge  */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform     var(--transition-medium),
+              box-shadow    var(--transition-medium);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card lifts on hover */
+.package-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.package-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.package-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+/* Image zooms on card hover */
+.package-card:hover .package-card__image {
+  transform: scale(1.08);
+}
+
+/* "Most Popular" badge */
+.package-card__badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background-color: var(--colour-accent);
+  color: var(--colour-white);
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.package-card__body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  flex: 1;                /* Stretches so all cards are the same height   */
+}
+
+.package-card__location {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--colour-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.package-card__title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--colour-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.package-card__description {
+  font-size: 1.5rem;
+  color: var(--colour-mid);
+  line-height: 1.7;
+  flex: 1;                /* Pushes the footer to the bottom of the card  */
+}
+
+.package-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid #e5e7eb;
+}
+
+.package-card__price {
+  font-size: 1.5rem;
+  color: var(--colour-mid);
+}
+
+.package-card__price strong {
+  font-size: 2rem;
+  color: var(--colour-dark);
+}
+
+/* --------------------------------------------------------------------------
+   10. Why Choose Us
+   -------------------------------------------------------------------------- */
+.why-us__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.why-us__item {
+  text-align: center;
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-fast);
+}
+
+.why-us__item:hover {
+  background-color: #EEF2F7; /* Visible light-blue-grey tint on white background */
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.why-us__icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.why-us__title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--colour-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.why-us__text {
+  font-size: 1.5rem;
+  color: var(--colour-mid);
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   11. Testimonials
+   -------------------------------------------------------------------------- */
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.testimonial-card {
+  background-color: var(--colour-white);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  border-left: 4px solid var(--colour-accent); /* Amber left accent        */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.testimonial-card__stars {
+  color: var(--colour-accent);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+
+.testimonial-card__quote {
+  font-size: 1.5rem;
+  color: var(--colour-mid);
+  line-height: 1.8;
+  font-style: italic;
+  flex: 1;
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid #e5e7eb;
+}
+
+.testimonial-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;     /* Makes the image circular                     */
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonial-card__name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--colour-dark);
+}
+
+.testimonial-card__location {
+  font-size: 1.3rem;
+  color: var(--colour-mid);
+}
+
+/* --------------------------------------------------------------------------
+   12. Contact
+   -------------------------------------------------------------------------- */
+.contact__inner {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+}
+
+.contact__details {
+  flex: 0 0 38%;
+}
+
+.contact__info-list {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact__info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 1.6rem;
+  color: var(--colour-mid);
+}
+
+.contact__info-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Form */
+.contact__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form__label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--colour-dark);
+}
+
+.form__input {
+  width: 100%;
+  padding: 1.2rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--colour-dark);
+  background-color: var(--colour-white);
+  border: 2px solid #e5e7eb;
+  border-radius: var(--border-radius);
+  transition: border-color var(--transition-fast),
+              box-shadow    var(--transition-fast);
+  outline: none;
+  appearance: none;       /* Removes default browser styling on selects   */
+}
+
+/* Amber border + soft glow on focus */
+.form__input:focus {
+  border-color: var(--colour-accent);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+}
+
+.form__textarea {
+  resize: vertical;       /* User can resize vertically, not horizontally */
+  min-height: 140px;
+}
+
+.form__error {
+  font-size: 1.3rem;
+  color: #e53e3e;         /* Red – universally understood as an error     */
+  min-height: 1.8rem;     /* Reserves space so layout doesn't jump        */
+}
+
+.form__submit {
+  align-self: flex-start; /* Button doesn't stretch full width            */
+  margin-top: var(--space-xs);
+}
+
+.form__success {
+  font-size: 1.5rem;
+  color: #38a169;         /* Green – universally understood as success    */
+  font-weight: 600;
+  min-height: 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-md);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: var(--space-md);
+}
+
+.footer__logo {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--colour-white);
+}
+
+.footer__logo span {
+  color: var(--colour-accent);
+}
+
+.footer__tagline {
+  margin-top: var(--space-xs);
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer__link {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+  color: var(--colour-accent);
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.footer__social-link {
+  font-size: 2.2rem;
+  transition: transform var(--transition-fast),
+              opacity   var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+
+.footer__copyright {
+  text-align: center;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   14. Scroll Animation Classes
+   JS adds .is-visible to elements as they enter the viewport.
+   We define the before/after states here in CSS.
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity     0.6s ease,
+              transform   0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delay for grids – children animate one after another */
+.reveal-child:nth-child(1) { transition-delay: 0.1s; }
+.reveal-child:nth-child(2) { transition-delay: 0.2s; }
+.reveal-child:nth-child(3) { transition-delay: 0.3s; }
+.reveal-child:nth-child(4) { transition-delay: 0.4s; }
+
+/* --------------------------------------------------------------------------
+   15. Media Queries – Mobile Responsiveness
+   Mobile-first means: these rules OVERRIDE the desktop styles above.
+   We use max-width breakpoints here because our base styles are desktop.
+   -------------------------------------------------------------------------- */
+
+/* Tablet: 768px – 1023px */
+@media (max-width: 1024px) {
+  .hero__title {
+    font-size: 4.8rem;
+  }
+
+  .packages__grid,
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-us__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: below 768px */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .navbar__links {
+    display: none;          /* Hidden by default on mobile                */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--colour-primary);
+    gap: var(--space-sm);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  /* JS adds .is-open to show the mobile menu */
+  .navbar__links.is-open {
+    display: flex;
+  }
+
+  .navbar__hamburger {
+    display: flex;          /* Show hamburger icon on mobile               */
+  }
+
+  /* Hero */
+  .hero__title {
+    font-size: 3.6rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.6rem;
+  }
+
+  /* About */
+  .about__inner {
+    flex-direction: column;
+  }
+
+  .about__image-wrap {
+    flex: none;
+    width: 100%;
+  }
+
+  .about__image {
+    height: 300px;
+  }
+
+  .about__stats {
+    gap: var(--space-sm);
+  }
+
+  /* Packages */
+  .packages__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Why Us */
+  .why-us__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Testimonials */
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact */
+  .contact__inner {
+    flex-direction: column;
+  }
+
+  .contact__details {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Footer */
+  .footer__inner {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+}
+
+/* Very small screens: below 480px */
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 2.8rem;
+  }
+
+  .section__title {
+    font-size: 2.8rem;
+  }
+
+  .why-us__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   BOOKING SECTION, PAYMENT CARDS & MODAL
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   16. Booking Section
+   -------------------------------------------------------------------------- */
+.booking {
+  background-color: var(--colour-light);
+}
+
+.booking__form {
+  max-width: 760px;
+  margin-inline: auto;
+  background-color: var(--colour-white);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Progress bar */
+.booking__progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-lg);
+}
+
+.booking__step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-indicator__number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  color: var(--colour-mid);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-medium),
+              color             var(--transition-medium);
+}
+
+.step-indicator__label {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--colour-mid);
+  transition: color var(--transition-medium);
+}
+
+/* Active step */
+.booking__step-indicator--active .step-indicator__number {
+  background-color: var(--colour-accent);
+  color: var(--colour-white);
+}
+
+.booking__step-indicator--active .step-indicator__label {
+  color: var(--colour-dark);
+}
+
+/* Completed step */
+.booking__step-indicator--complete .step-indicator__number {
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+}
+
+/* Line connecting steps */
+.booking__progress-line {
+  flex: 1;
+  max-width: 120px;
+  height: 2px;
+  background-color: #e5e7eb;
+  margin: 0 var(--space-sm);
+  margin-bottom: 22px; /* aligns with centre of the circles */
+  transition: background-color var(--transition-medium);
+}
+
+.booking__progress-line--complete {
+  background-color: var(--colour-primary);
+}
+
+/* Form panels – only one shown at a time */
+.booking__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.booking__panel--hidden {
+  display: none;
+}
+
+/* Two-column field rows */
+.booking__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.booking__fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+/* Action buttons row */
+.booking__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-sm);
+  border-top: 1px solid #e5e7eb;
+}
+
+.booking__actions--split {
+  justify-content: space-between;
+}
+
+/* Outline button variant for dark backgrounds */
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--colour-dark);
+  border: 2px solid #e5e7eb;
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--colour-primary);
+  color: var(--colour-primary);
+}
+
+/* Booking summary strip (shown on step 2) */
+.booking__summary {
+  background-color: var(--colour-light);
+  border-left: 4px solid var(--colour-accent);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.booking__summary-label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--colour-mid);
+  margin-bottom: 4px;
+}
+
+.booking__summary-text {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--colour-dark);
+}
+
+.booking__payment-heading {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--colour-dark);
+  margin-bottom: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------------
+   17. Payment Method Cards
+   -------------------------------------------------------------------------- */
+.payment__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* The <label> acts as the clickable card */
+.payment__card {
+  cursor: pointer;
+  display: block;
+  border: 2px solid #e5e7eb;
+  border-radius: var(--border-radius);
+  transition: border-color var(--transition-fast),
+              box-shadow    var(--transition-fast);
+}
+
+.payment__card:hover {
+  border-color: var(--colour-accent);
+}
+
+/* Selected state – JS adds this class, or we use :has() */
+.payment__card--selected {
+  border-color: var(--colour-accent);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
+}
+
+/* Hide the native radio button visually but keep it focusable for keyboard users */
+.payment__radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Visible focus ring on the card when the radio is focused via keyboard */
+.payment__card:focus-within {
+  outline: 3px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+.payment__card-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* Provider logo area */
+.payment__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 110px;
+}
+
+.payment__logo svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.payment__logo--stripe span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #635BFF;
+  letter-spacing: -0.5px;
+}
+
+.payment__logo--paypal span {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #003087;
+}
+
+.payment__logo--gpay span {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4285F4;
+}
+
+/* Text info */
+.payment__card-info {
+  flex: 1;
+}
+
+.payment__card-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--colour-dark);
+}
+
+.payment__card-desc {
+  font-size: 1.4rem;
+  color: var(--colour-mid);
+  margin-top: 2px;
+}
+
+/* Checkmark – hidden until card is selected */
+.payment__card-check {
+  font-size: 1.8rem;
+  color: var(--colour-accent);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.payment__card--selected .payment__card-check {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   18. Confirmation Modal
+   -------------------------------------------------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+/* modal[hidden] — browser hides it completely via display:none */
+.modal[hidden] {
+  display: none;
+}
+
+/* Semi-transparent backdrop */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;              /* Clicking backdrop closes the modal     */
+}
+
+/* Modal box */
+.modal__box {
+  position: relative;           /* Sits above the backdrop                */
+  background-color: var(--colour-white);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+
+  /* Entrance animation */
+  animation: modal-enter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal__icon {
+  font-size: 4.8rem;
+  margin-bottom: var(--space-sm);
+}
+
+.modal__title {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  color: var(--colour-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.modal__body {
+  font-size: 1.6rem;
+  color: var(--colour-mid);
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+
+.modal__detail {
+  background-color: var(--colour-light);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: 1.5rem;
+  color: var(--colour-dark);
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.8;
+  min-height: 0;
+}
+
+.modal__detail:empty {
+  display: none;
+}
+
+.modal__close {
+  min-width: 160px;
+}
+
+/* --------------------------------------------------------------------------
+   19. Booking + Modal responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .booking__form {
+    padding: var(--space-md);
+  }
+
+  .booking__fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .payment__card-inner {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .payment__logo {
+    width: 80px;
+  }
+
+  .modal__box {
+    padding: var(--space-md);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. iOS Safari fix – background-attachment: fixed is unsupported
+   on touch devices and causes the hero image to vanish or glitch.
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+  .hero {
+    background-attachment: scroll;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. No-JS fallback – if JavaScript is blocked or slow, reveal elements
+   are invisible. This ensures content is always visible.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
